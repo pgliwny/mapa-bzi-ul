@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Błękitno-zielona infrastruktura UŁ</title>
+  <meta name="description" content="Mapa obiektów błękitno-zielonej infrastruktury na terenie Uniwersytetu Łódzkiego.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2C9 10 6 15 6 20a10 10 0 0 0 20 0c0-5-3-10-10-18z' fill='%231f6f9f'/><path d='M16 30a10 10 0 0 0 10-10c0-2-.5-4-1.6-6L16 30z' fill='%233f7d3a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="panel" id="panel" aria-label="Filtry i lista obiektów">
+    <header class="panel__head">
+      <button type="button" class="zamknij-panel" id="zamknij">Pokaż mapę</button>
+      <h1>Błękitno-zielona infrastruktura&nbsp;UŁ</h1>
+      <p class="lead">Drzewa, łąki, ogrody deszczowe i inne obiekty, które zatrzymują wodę i dają schronienie przyrodzie na terenie uczelni.</p>
+    </header>
+
+    <section class="bilans" aria-live="polite">
+      <div class="bilans__pasek" id="pasek" role="img" aria-label="Udział obiektów zielonych i błękitnych"></div>
+      <div class="bilans__opis" id="bilans-opis"></div>
+    </section>
+
+    <div class="panel__scroll">
+      <label class="szukaj">
+        <span class="sr">Szukaj po nazwie</span>
+        <input type="search" id="szukaj" placeholder="Szukaj po nazwie lub opisie" autocomplete="off">
+      </label>
+
+      <fieldset class="filtr">
+        <legend>Wydział</legend>
+        <div id="f-wydzialy"></div>
+      </fieldset>
+
+      <fieldset class="filtr">
+        <legend>Rodzaj obiektu</legend>
+        <div id="f-typy"></div>
+      </fieldset>
+
+      <div class="akcje">
+        <button type="button" id="reset" class="btn-link">Pokaż wszystkie obiekty</button>
+      </div>
+
+      <section class="lista">
+        <h2 id="lista-naglowek">Obiekty</h2>
+        <ul id="lista"></ul>
+      </section>
+
+      <footer class="stopka">
+        <p id="aktualizacja"></p>
+        <p>Dane do pobrania (GeoJSON, EPSG:4326):
+          <a href="data/bzi_punkty.geojson" download>punkty</a>,
+          <a href="data/bzi_linie.geojson" download>linie</a>,
+          <a href="data/bzi_poligony.geojson" download>poligony</a>.
+        </p>
+      </footer>
+    </div>
+  </aside>
+
+  <main class="mapa-wrap">
+    <div id="mapa" aria-label="Mapa"></div>
+    <button type="button" class="przelacz-panel" id="przelacz" aria-controls="panel" aria-expanded="false">
+      Filtry i lista
+    </button>
+    <div class="komunikat" id="komunikat" hidden></div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

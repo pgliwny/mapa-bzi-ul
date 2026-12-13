@@ -1,0 +1,43 @@
+{
+  "_info": "Jedno źródło słowników dla formularzy QGIS/QField i dla mapy www. Po zmianie uruchom ponownie 01_utworz_projekt.py (dane zostają nietknięte), a potem 02_eksportuj_na_www.py.",
+
+  "wydzialy": [
+    {"kod": "WFiIS", "nazwa": "Wydział Fizyki i Informatyki Stosowanej"},
+    {"kod": "WBiOŚ", "nazwa": "Wydział Biologii i Ochrony Środowiska"}
+  ],
+
+  "kategorie": [
+    {"kod": "zielona",  "nazwa": "Infrastruktura zielona",  "kolor": "#3f7d3a"},
+    {"kod": "niebieska", "nazwa": "Infrastruktura błękitna", "kolor": "#1f6f9f"}
+  ],
+
+  "typy": [
+    {"nazwa": "Drzewo",                          "kategoria": "zielona",   "geometria": ["punkt"]},
+    {"nazwa": "Krzew",                           "kategoria": "zielona",   "geometria": ["punkt"]},
+    {"nazwa": "Budka lęgowa",                    "kategoria": "zielona",   "geometria": ["punkt"]},
+    {"nazwa": "Hotel dla owadów",                "kategoria": "zielona",   "geometria": ["punkt"]},
+    {"nazwa": "Martwe drewno",                   "kategoria":"zielona",    "geometria": ["punkt"]},
+    {"nazwa": "Szpaler drzew",                   "kategoria": "zielona",   "geometria": ["linia"]},
+    {"nazwa": "Żywopłot",                        "kategoria": "zielona",   "geometria": ["linia"]},
+    {"nazwa": "Zielona ściana / pnącza",         "kategoria": "zielona",   "geometria": ["linia"]},
+    {"nazwa": "Grupa drzew / zadrzewienie",      "kategoria": "zielona",   "geometria": ["poligon"]},
+    {"nazwa": "Trawnik",                         "kategoria": "zielona",   "geometria": ["poligon"]},
+    {"nazwa": "Łąka kwietna",                    "kategoria": "zielona",   "geometria": ["poligon"]},
+    {"nazwa": "Rabata / nasadzenia bylin",       "kategoria": "zielona",   "geometria": ["poligon"]},
+    {"nazwa": "Zielony dach",                    "kategoria": "zielona",   "geometria": ["poligon"]},
+    {"nazwa": "Ogród społeczny / warzywnik",     "kategoria": "zielona",   "geometria": ["poligon"]},
+
+    {"nazwa": "Zbiornik na deszczówkę",          "kategoria": "niebieska", "geometria": ["punkt"]},
+    {"nazwa": "Poidło dla ptaków i owadów",      "kategoria": "niebieska", "geometria": ["punkt"]},
+    {"nazwa": "Ogród deszczowy",                 "kategoria": "niebieska", "geometria": ["punkt", "poligon"]},
+    {"nazwa": "Rów / niecka bioretencyjna",      "kategoria": "niebieska", "geometria": ["linia", "poligon"]},
+    {"nazwa": "Ciek / rów odwadniający",         "kategoria": "niebieska", "geometria": ["linia"]},
+    {"nazwa": "Zbiornik wodny / oczko",          "kategoria": "niebieska", "geometria": ["poligon"]},
+    {"nazwa": "Nawierzchnia przepuszczalna",     "kategoria": "niebieska", "geometria": ["poligon"]},
+    {"nazwa": "ogród fasadowy", "kategoria":"niebieska", "geometria": ["linia"]},
+
+    {"nazwa": "Inny obiekt", "kategoria": null, "geometria": ["punkt", "linia", "poligon"]}
+  ],
+
+  "stany": ["Istniejący – dobry", "Istniejący – wymaga pielęgnacji", "Planowany", "Zlikwidowany"]
+}
